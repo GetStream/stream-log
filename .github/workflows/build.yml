@@ -21,10 +21,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
         with:
-          cache-name: gradle-lint
+          cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: spotless
         run: ./gradlew spotlessCheck --scan
 
@@ -34,10 +33,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
         with:
-          cache-name: gradle-APICheck
+          cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: API check
         run: ./gradlew apiCheck --scan
 
@@ -47,10 +45,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
         with:
-          cache-name: gradle-build
+          cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Build
         run: ./gradlew assembleDebug --scan
 
@@ -60,10 +57,9 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
         with:
-          cache-name: gradle-test
+          cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Unit tests
         run: ./gradlew test
       - name: Upload test results
