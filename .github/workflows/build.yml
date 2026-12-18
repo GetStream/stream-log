@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: spotless
@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: API check
@@ -45,7 +45,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Build
@@ -57,7 +57,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Unit tests
@@ -68,3 +68,10 @@ jobs:
         with:
           name: testDebugUnitTest
           path: ./**/build/reports/tests/testDebugUnitTest
+
+  remove-older-gradle-caches:
+    needs: [ lint, api_check, debug_build, test ]
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch }}
+    permissions:
+      actions: write
+    uses: GetStream/stream-build-conventions-android/.github/workflows/gradle-cache-cleanup.yml@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
