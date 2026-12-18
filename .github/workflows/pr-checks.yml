@@ -24,10 +24,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
-        with:
-          cache-name: gradle-lint
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
       - name: spotless
         run: ./gradlew spotlessCheck --scan
 
@@ -37,10 +34,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
-        with:
-          cache-name: gradle-APICheck
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
       - name: API check
         run: ./gradlew apiCheck --scan
 
@@ -50,10 +44,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
-        with:
-          cache-name: gradle-build
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
       - name: Build
         run: ./gradlew assembleDebug --scan
 
@@ -63,10 +54,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
-        with:
-          cache-name: gradle-test
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@4d7654217ac735fff9a30822f0e6c0f510d629b5 # v1.9.0
       - name: Unit tests
         run: ./gradlew test
       - name: Upload test results
